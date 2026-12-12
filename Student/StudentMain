@@ -1,0 +1,16 @@
+import java.util.*;
+
+public class StudentMain {
+
+    public static void main(String[] args) {
+        Student s1 = new Student(1, "Manoj", 22);
+        Student s2 = new Student(2, "Manoj Kumnar", 23);
+
+        ArrayList<Student> al = new ArrayList<>();
+        al.add(s1);
+        al.add(s2);
+
+        Collections.sort(al);
+        System.out.println(al);
+    }
+}

@@ -1,0 +1,38 @@
+import java.util.*;
+
+public class Example {
+
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+		int n = scanner.nextInt();
+		int[] chocolates = new int[n];
+		for (int i = 0; i < n; i++) {
+			chocolates[i] = scanner.nextInt();
+		}
+		int extraChocolates = scanner.nextInt();
+		System.out.println(kidsWithGreatestChocolates(chocolates, extraChocolates));
+		scanner.close();
+	}
+
+	public static List<Boolean> kidsWithGreatestChocolates(int[] chocolates, int extraChocolates) {
+		// Write your code here...
+	        int max = 0;
+	        for (int i = 0; i < chocolates.length; i++) {
+	            if (chocolates[i] > max) {
+	                max = chocolates[i];
+	            }
+	            chocolates[i] = chocolates[i] + extraChocolates;
+	        }
+	       
+	        ArrayList<Boolean> b = new ArrayList<Boolean>();
+	        for (int i = 0; i < chocolates.length; i++) {
+	            if (chocolates[i] < max) {
+	                b.add(false);
+	            } else {
+	                b.add(true);
+	            }
+	        }
+	         System.out.println();
+	        return b;
+	    }
+}
